@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 6.5.11.1-backpatch-00001
+baseline: v6.5.11+backpatch.baseline
+fixes:
+  - cve: CVE-2026-59270
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/59003481740e601dabce06869b85cac4264ea541
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59270
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/4ca5818
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-ldap
+    note: New in this release; ported onto 6.5.11; fixed at 6.5.11.1-backpatch-00001 (backpatch-spring-security@4ca5818).
+tests:
+  commit: 4ca58183d8eb8d8c4990025e8b3004b8adb04d25
+  command: ./gradlew --no-daemon :spring-security-ldap:test :spring-security-ldap:integrationTest --continue (the tag's Gradle 8.14.5 wrapper, Central through Moderne's cache; the report decides)
+  runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
+  report: spring-security-ldap-6.5.11.1-backpatch-00001-tests.zip
+  report_sha256: 156495ff2f6443862342ced9eafd4089ccac97d7f1ef0412431f36bff47f052b
+  result: pass
+  note: 188 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
