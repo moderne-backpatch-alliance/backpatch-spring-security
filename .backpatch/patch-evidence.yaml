@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.6.10.1-backpatch-00009
+release: 5.6.10.1-backpatch-00010
 baseline: v5.6.10+backpatch.baseline
 fixes:
   - cve: CVE-2024-22257
@@ -82,12 +82,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.security:spring-security-ldap
-    note: New in this release; ported onto 5.6.10; fixed at 5.6.10.1-backpatch-00009 (backpatch-spring-security@345a1ab).
+    note: Carried from 5.6.10.1-backpatch-00009; ported onto 5.6.10; fixed at 5.6.10.1-backpatch-00009 (backpatch-spring-security@345a1ab).
+  - cve: CVE-2026-22746
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/a317a3d8663995daa2bc91593bb88ae2da21ea52
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22746
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/e7498e8
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-core
+    note: New in this release; ported onto 5.6.10; fixed at 5.6.10.1-backpatch-00010 (backpatch-spring-security@e7498e8).
 tests:
-  commit: 345a1abc23d2c2662fa622c5d5ba215aca937667
+  commit: e7498e8063cd7250e22fef5f1012025dad48423f
   command: ./gradlew --no-daemon --no-build-cache --no-scan -PexcludeProjects=samples/**,docs/** --continue :test of spring-security-core, -crypto, -web, -ldap, -config, -cas, -taglibs, -oauth2-client, -saml2-service-provider, plus saml2-service-provider's opensaml3Test and opensaml4Test (the test source set's classes on their classpath, JUnit XML on) and ldap's integrationTest (the tag's Gradle 7.5.1 wrapper on Zulu 11, Central through Moderne's cache, repo.spring.io dropped; the report decides)
   runtime: OpenJDK 11.0.20 (Zulu), Gradle 7.5.1 wrapper of the repository
-  report: spring-security-ldap-5.6.10.1-backpatch-00009-tests.zip
-  report_sha256: 2aaad2af50791a459a09eceb44a40f928546019446b75d4a7cdbe9477f6690c2
+  report: spring-security-core-5.6.10.1-backpatch-00010-tests.zip
+  report_sha256: 7b8b623b6a76559995413905c121fbc6bb3a90c8ad59baa84e659c711adfa4e2
   result: pass
-  note: "7048 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Build workaround: 5.6.10's saml2-service-provider opensaml3Test and opensaml4Test tasks miss the test source set's classes on their classpath and fail with NoClassDefFoundError at the tag; an init script (springsec-5.6-opensaml-tests.init.gradle) adds sourceSets.test.output to both and turns their JUnit XML on, so they run and report here."
+  note: "7050 tests at the patch commit, 3 of them skipped by the suite, 0 failed, 0 errors. Build workaround: 5.6.10's saml2-service-provider opensaml3Test and opensaml4Test tasks miss the test source set's classes on their classpath and fail with NoClassDefFoundError at the tag; an init script (springsec-5.6-opensaml-tests.init.gradle) adds sourceSets.test.output to both and turns their JUnit XML on, so they run and report here."
