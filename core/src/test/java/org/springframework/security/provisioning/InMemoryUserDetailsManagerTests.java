@@ -16,6 +16,7 @@
 
 package org.springframework.security.provisioning;
 
+import java.util.Locale;
 import java.util.Properties;
 
 import org.junit.jupiter.api.Test;
@@ -79,4 +80,18 @@ public class InMemoryUserDetailsManagerTests {
 				.withMessage("The entry with username 'joe' could not be converted to an UserDetails");
 	}
 
+	@Test
+	public void loadUserByUsernameWhenTurkishDefaultLocaleThenFindsUser() {
+		Locale defaultLocale = Locale.getDefault();
+		try {
+			Locale.setDefault(new Locale("tr"));
+			InMemoryUserDetailsManager manager = new InMemoryUserDetailsManager();
+			manager.createUser(User.withUserDetails(PasswordEncodedUser.user()).username("admin").build());
+			assertThat(manager.userExists("ADMIN")).isTrue();
+			assertThat(manager.loadUserByUsername("ADMIN").getUsername()).isEqualTo("admin");
+		}
+		finally {
+			Locale.setDefault(defaultLocale);
+		}
+	}
 }
