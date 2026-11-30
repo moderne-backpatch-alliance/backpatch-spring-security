@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.6.10.1-backpatch-00002
+release: 5.6.10.1-backpatch-00003
 baseline: v5.6.10+backpatch.baseline
 fixes:
   - cve: CVE-2024-22257
@@ -25,12 +25,20 @@ fixes:
       - org.springframework.security:spring-security-oauth2-client
       - org.springframework.security:spring-security-taglibs
       - org.springframework.security:spring-security-web
-    note: New in this release; ported onto 5.6.10; fixed at 5.6.10.1-backpatch-00002 (backpatch-spring-security@a67c2c8).
+    note: Carried from 5.6.10.1-backpatch-00002; ported onto 5.6.10; fixed at 5.6.10.1-backpatch-00002 (backpatch-spring-security@a67c2c8).
+  - cve: CVE-2024-38821
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/4ce7cde15599c0447163fd46bac616e03318bf5b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38821
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/ab60502
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-web
+    note: New in this release; ported onto 5.6.10; fixed at 5.6.10.1-backpatch-00003 (backpatch-spring-security@ab60502).
 tests:
-  commit: a67c2c8b9e8324213bde700396e34c6e7d2f65b9
+  commit: ab605027b50ac718d28ac88348943910aa6e6350
   command: ./gradlew --no-daemon --no-build-cache --no-scan -PexcludeProjects=samples/**,docs/** --continue :test of spring-security-core, -crypto, -web, -ldap, -config, -cas, -taglibs, -oauth2-client, -saml2-service-provider, plus saml2-service-provider's opensaml3Test and opensaml4Test (the test source set's classes on their classpath, JUnit XML on) and ldap's integrationTest (the tag's Gradle 7.5.1 wrapper on Zulu 11, Central through Moderne's cache, repo.spring.io dropped; the report decides)
   runtime: OpenJDK 11.0.20 (Zulu), Gradle 7.5.1 wrapper of the repository
-  report: spring-security-cas-5.6.10.1-backpatch-00002-tests.zip
-  report_sha256: 21854d4abdde64daadacbe0fd5b220e198a7ba63734160ea106ed9a29c52fac8
+  report: spring-security-web-5.6.10.1-backpatch-00003-tests.zip
+  report_sha256: 8e1a2bf6817a7a5446d2dc6f1a2386a8871d0eadf3ff4533358df91d5e5aae69
   result: pass
-  note: "6957 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Build workaround: 5.6.10's saml2-service-provider opensaml3Test and opensaml4Test tasks miss the test source set's classes on their classpath and fail with NoClassDefFoundError at the tag; an init script (springsec-5.6-opensaml-tests.init.gradle) adds sourceSets.test.output to both and turns their JUnit XML on, so they run and report here."
+  note: "7021 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors. Build workaround: 5.6.10's saml2-service-provider opensaml3Test and opensaml4Test tasks miss the test source set's classes on their classpath and fail with NoClassDefFoundError at the tag; an init script (springsec-5.6-opensaml-tests.init.gradle) adds sourceSets.test.output to both and turns their JUnit XML on, so they run and report here."
