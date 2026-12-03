@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.8.16.1-backpatch-00001
+release: 5.8.16.1-backpatch-00002
 baseline: v5.8.16+backpatch.baseline
 fixes:
   - cve: CVE-2026-22732
@@ -10,12 +10,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.security:spring-security-web
-    note: New in this release; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00001 (backpatch-spring-security@666d38d..0d0678e).
+    note: Carried from 5.8.16.1-backpatch-00001; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00001 (backpatch-spring-security@666d38d..0d0678e).
+  - cve: CVE-2025-22228
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/46f0dc6dfc8402cd556c598fdf2d31f9d46cdbf3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-22228
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/compare/3f2b356~1...2945b84
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-crypto
+    note: New in this release; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00002 (backpatch-spring-security@3f2b356..2945b84).
 tests:
-  commit: 0d0678e64314e3c8fa6145bbfc465068db53cb0a
-  command: ./gradlew --no-daemon --offline --no-scan :spring-security-config:test :spring-security-core:test :spring-security-web:test --continue -Dspring.security.timing-tests=true for the test JVMs (the tag's Gradle 7.5.1 wrapper on Zulu 11, Central through Moderne's cache; the report decides)
+  commit: 2945b844e5236b0034801c4fe112148448380724
+  command: ./gradlew --no-daemon --offline --no-scan :spring-security-config:test :spring-security-core:test :spring-security-crypto:test :spring-security-web:test --continue -Dspring.security.timing-tests=true for the test JVMs (the tag's Gradle 7.5.1 wrapper on Zulu 11, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 11.0.20 (Zulu), javac 8 toolchain, Gradle wrapper of the repository
-  report: spring-security-web-5.8.16.1-backpatch-00001-tests.zip
-  report_sha256: 83af693251e2a715c47e9e4699a0261ea4731f458989b0e857f8b9a8dae14abf
+  report: spring-security-crypto-5.8.16.1-backpatch-00002-tests.zip
+  report_sha256: b6d973a9159c43f62c47d5a2bd83cba4dfd312a87c04c80514fa86fb6c0e067a
   result: pass
-  note: 5713 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
+  note: 5982 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
