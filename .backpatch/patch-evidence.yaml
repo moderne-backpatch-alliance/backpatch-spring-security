@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 6.0.8.1-backpatch-00001
+baseline: v6.0.8+backpatch.baseline
+fixes:
+  - cve: CVE-2024-22257
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/5a7f12f1a9fdb4edaab6f61495f1d781a7273b61
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-22257
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/d539acb
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-core
+    note: New in this release; ported onto 6.0.8; fixed at 6.0.8.1-backpatch-00001 (backpatch-spring-security@d539acb).
+tests:
+  commit: d539acb203aca366abfb4997cd5e5ee47646b1f7
+  command: ./gradlew --no-daemon :spring-security-core:test --continue (the tag's Gradle 8.4 wrapper, Central through Moderne's cache; the report decides)
+  runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
+  report: spring-security-core-6.0.8.1-backpatch-00001-tests.zip
+  report_sha256: 194640df46fc2d602dcb74b30c07b7d243f076d8d9f22793bc5c5bf0f1cebc73
+  result: pass
+  note: 1069 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
