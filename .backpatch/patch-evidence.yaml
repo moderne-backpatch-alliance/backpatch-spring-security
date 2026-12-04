@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.4.11.1-backpatch-00001
+release: 5.4.11.1-backpatch-00002
 baseline: v5.4.11+backpatch.baseline
 fixes:
   - cve: CVE-2024-22257
@@ -10,12 +10,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.security:spring-security-core
-    note: New in this release; ported onto 5.4.11; fixed at 5.4.11.1-backpatch-00001 (backpatch-spring-security@81bf226).
+    note: Carried from 5.4.11.1-backpatch-00001; ported onto 5.4.11; fixed at 5.4.11.1-backpatch-00001 (backpatch-spring-security@81bf226).
+  - cve: CVE-2024-38821
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/4ce7cde15599c0447163fd46bac616e03318bf5b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38821
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/compare/bb66c5c~1...9301241
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-web
+    note: New in this release; ported onto 5.4.11; fixed at 5.4.11.1-backpatch-00002 (backpatch-spring-security@bb66c5c..9301241).
 tests:
-  commit: 81bf2262461b6dbcdf88fa66b4759083db2b70a5
+  commit: 9301241afd9ac94488b8ce34550c005ca0417633
   command: ./gradlew --no-daemon --no-build-cache --no-scan -PexcludeProjects=samples/**,docs/** --continue :test of spring-security-core, -web, -crypto, -cas, -config, -ldap, -oauth2-client, -taglibs and -saml2-service-provider (the tag's Gradle 6.6.1 wrapper on Zulu 8.0.382, Central through Moderne's cache, repo.spring.io dropped; the report decides)
   runtime: OpenJDK 1.8.0_382 (Zulu), Gradle 6.6.1 wrapper of the repository
-  report: spring-security-core-5.4.11.1-backpatch-00001-tests.zip
-  report_sha256: 97b50c5708b3704b734f15acfdd577cd5628256854f7a9a6c911f4360af6088a
+  report: spring-security-web-5.4.11.1-backpatch-00002-tests.zip
+  report_sha256: 9b2d989101db1e0da2a0a9dfe310d4f28b587e507c8663fec7e714639d30bf21
   result: pass
-  note: 6059 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
+  note: 6123 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
