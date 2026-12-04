@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 6.3.10.1-backpatch-00001
+baseline: v6.3.10+backpatch.baseline
+fixes:
+  - cve: CVE-2026-22732
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/1dae9aa459436e0bb1a95701ed0d31e12be7788a
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22732
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/compare/9126a25~1...74264f1
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-web
+    note: New in this release; ported onto 6.3.10; fixed at 6.3.10.1-backpatch-00001 (backpatch-spring-security@9126a25..74264f1).
+tests:
+  commit: 74264f15424125179022abc60fa15ca6ce8076d6
+  command: ./gradlew --no-daemon :spring-security-web:test --continue (the tag's Gradle 8.14 wrapper, Central through Moderne's cache; the report decides)
+  runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
+  report: spring-security-web-6.3.10.1-backpatch-00001-tests.zip
+  report_sha256: 3764def473eb6542bf4641dea8d04a554d5956a4c6adb6603953256990c716f2
+  result: pass
+  note: 2388 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
