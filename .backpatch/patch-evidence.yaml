@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.8.16.1-backpatch-00006
+release: 5.8.16.1-backpatch-00007
 baseline: v5.8.16+backpatch.baseline
 fixes:
   - cve: CVE-2026-22732
@@ -51,12 +51,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.security:spring-security-saml2-service-provider
-    note: New in this release; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00006 (backpatch-spring-security@1c3ec5e..e938ff3).
+    note: Carried from 5.8.16.1-backpatch-00006; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00006 (backpatch-spring-security@1c3ec5e..e938ff3).
+  - cve: CVE-2026-41706
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/a14c9d66b15946d2040a3681b55fe29ac145c5c9
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41706
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/cd3eb2d
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-web
+    note: New in this release; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00007 (backpatch-spring-security@cd3eb2d).
 tests:
-  commit: e938ff31805ad24e4da1e4722102038bc5051493
+  commit: cd3eb2d9280cd998f95a12173d5026bd64e5af98
   command: ./gradlew --no-daemon --offline --no-scan :spring-security-config:test :spring-security-core:test :spring-security-crypto:test :spring-security-web:test :spring-security-saml2-service-provider:test :spring-security-saml2-service-provider:opensaml3Test :spring-security-saml2-service-provider:opensaml4Test :spring-security-ldap:test :spring-security-ldap:integrationTest --continue -Dspring.security.timing-tests=true for the test JVMs (the tag's Gradle 7.5.1 wrapper on Zulu 11, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 11.0.20 (Zulu), javac 8 toolchain, Gradle wrapper of the repository
-  report: spring-security-saml2-service-provider-5.8.16.1-backpatch-00006-tests.zip
-  report_sha256: 3dfd02ca3fd0fc2821974fc5ba6a26aa6351b4f1cf3d612eea7d97b89cb2e958
+  report: spring-security-web-5.8.16.1-backpatch-00007-tests.zip
+  report_sha256: cc497e6bb9058550cc9c6eb2a39589f78f6bb04d12bf1fe7f115267c2b7f5c1b
   result: pass
-  note: 6559 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
+  note: 6564 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
