@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.8.16.1-backpatch-00005
+release: 5.8.16.1-backpatch-00006
 baseline: v5.8.16+backpatch.baseline
 fixes:
   - cve: CVE-2026-22732
@@ -43,12 +43,20 @@ fixes:
     artifacts:
       - org.springframework.security:spring-security-web
       - org.springframework.security:spring-security-saml2-service-provider
-    note: New in this release; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00005 (backpatch-spring-security@f8b82d0).
+    note: Carried from 5.8.16.1-backpatch-00005; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00005 (backpatch-spring-security@f8b82d0).
+  - cve: CVE-2026-41694
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/e50c2a6a74d5e25d90d114a665ccd1c83cb6a6f4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41694
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/compare/1c3ec5e~1...e938ff3
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-saml2-service-provider
+    note: New in this release; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00006 (backpatch-spring-security@1c3ec5e..e938ff3).
 tests:
-  commit: f8b82d040fb17f1bc2058f00c82de17967f70cd1
-  command: ./gradlew --no-daemon --offline --no-scan :spring-security-config:test :spring-security-core:test :spring-security-crypto:test :spring-security-web:test :spring-security-saml2-service-provider:test --continue -Dspring.security.timing-tests=true for the test JVMs (the tag's Gradle 7.5.1 wrapper on Zulu 11, Central through Moderne's cache; the report decides)
+  commit: e938ff31805ad24e4da1e4722102038bc5051493
+  command: ./gradlew --no-daemon --offline --no-scan :spring-security-config:test :spring-security-core:test :spring-security-crypto:test :spring-security-web:test :spring-security-saml2-service-provider:test :spring-security-saml2-service-provider:opensaml3Test :spring-security-saml2-service-provider:opensaml4Test :spring-security-ldap:test :spring-security-ldap:integrationTest --continue -Dspring.security.timing-tests=true for the test JVMs (the tag's Gradle 7.5.1 wrapper on Zulu 11, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 11.0.20 (Zulu), javac 8 toolchain, Gradle wrapper of the repository
-  report: spring-security-web-5.8.16.1-backpatch-00005-tests.zip
-  report_sha256: 95d6a50c562f5773e1bf55a78de726e0183283a9086332b0e2ed30c5cf91d994
+  report: spring-security-saml2-service-provider-5.8.16.1-backpatch-00006-tests.zip
+  report_sha256: 3dfd02ca3fd0fc2821974fc5ba6a26aa6351b4f1cf3d612eea7d97b89cb2e958
   result: pass
-  note: 6237 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
+  note: 6559 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
