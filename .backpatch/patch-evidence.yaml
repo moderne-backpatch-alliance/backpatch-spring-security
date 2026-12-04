@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.8.16.1-backpatch-00004
+release: 5.8.16.1-backpatch-00005
 baseline: v5.8.16+backpatch.baseline
 fixes:
   - cve: CVE-2026-22732
@@ -34,12 +34,21 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.security:spring-security-saml2-service-provider
-    note: New in this release; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00004 (backpatch-spring-security@dfa69d0).
+    note: Carried from 5.8.16.1-backpatch-00004; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00004 (backpatch-spring-security@dfa69d0).
+  - cve: CVE-2026-41003
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/356131b1ea6eede0c5306affab654f83a50d6bc9
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41003
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/f8b82d0
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-web
+      - org.springframework.security:spring-security-saml2-service-provider
+    note: New in this release; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00005 (backpatch-spring-security@f8b82d0).
 tests:
-  commit: dfa69d0860eb3108d563a5dfb424248cd2a02800
+  commit: f8b82d040fb17f1bc2058f00c82de17967f70cd1
   command: ./gradlew --no-daemon --offline --no-scan :spring-security-config:test :spring-security-core:test :spring-security-crypto:test :spring-security-web:test :spring-security-saml2-service-provider:test --continue -Dspring.security.timing-tests=true for the test JVMs (the tag's Gradle 7.5.1 wrapper on Zulu 11, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 11.0.20 (Zulu), javac 8 toolchain, Gradle wrapper of the repository
-  report: spring-security-saml2-service-provider-5.8.16.1-backpatch-00004-tests.zip
-  report_sha256: d86e0d7628a85703dc2494fc37e534c918321650d9559d9088c48df3c9a1b80c
+  report: spring-security-web-5.8.16.1-backpatch-00005-tests.zip
+  report_sha256: 95d6a50c562f5773e1bf55a78de726e0183283a9086332b0e2ed30c5cf91d994
   result: pass
-  note: 6227 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
+  note: 6237 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
