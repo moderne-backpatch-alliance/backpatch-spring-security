@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.5.8.1-backpatch-00003
+release: 5.5.8.1-backpatch-00004
 baseline: v5.5.8+backpatch.baseline
 fixes:
   - cve: CVE-2022-31690
@@ -26,12 +26,27 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.security:spring-security-web
-    note: New in this release; ported onto 5.5.8; fixed at 5.5.8.1-backpatch-00003 (backpatch-spring-security@2fbfa33..f9cc01f).
+    note: Carried from 5.5.8.1-backpatch-00003; ported onto 5.5.8; fixed at 5.5.8.1-backpatch-00003 (backpatch-spring-security@2fbfa33..f9cc01f).
+  - cve: CVE-2024-38827
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/0eaffb37e7f10f30fdbba1d3728e66e26837ff89
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38827
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/72c06cd
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-cas
+      - org.springframework.security:spring-security-config
+      - org.springframework.security:spring-security-core
+      - org.springframework.security:spring-security-crypto
+      - org.springframework.security:spring-security-ldap
+      - org.springframework.security:spring-security-oauth2-client
+      - org.springframework.security:spring-security-taglibs
+      - org.springframework.security:spring-security-web
+    note: New in this release; ported onto 5.5.8; fixed at 5.5.8.1-backpatch-00004 (backpatch-spring-security@72c06cd).
 tests:
-  commit: f9cc01f2b33ff51c479d854c580f9b3db2d309dd
+  commit: 72c06cd5d009dae162013c0563ee5ae0edd6778b
   command: ./gradlew --no-daemon --no-build-cache --no-scan -PexcludeProjects=samples/**,docs/** --continue :test of the 9 members plus saml2-service-provider's opensaml3Test and opensaml4Test (the tag's Gradle 6.9 wrapper on Zulu 11, Central through Moderne's cache, repo.spring.io dropped; the report decides)
   runtime: OpenJDK 11.0.20 (Zulu), Gradle 6.9 wrapper of the repository
-  report: spring-security-web-5.5.8.1-backpatch-00003-tests.zip
-  report_sha256: 195650443fd11db66133c8c39974497eee8411d59ebf416b65dcecdbcffb19ae
+  report: spring-security-cas-5.5.8.1-backpatch-00004-tests.zip
+  report_sha256: 97ee6e3f240285b148ea57cdfa63a4a8edfa2488a7b9a7920ff623f15f05e5dd
   result: pass
-  note: 6510 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
+  note: 6512 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
