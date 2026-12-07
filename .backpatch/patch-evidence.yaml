@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.0.8.1-backpatch-00003
+release: 6.0.8.1-backpatch-00004
 baseline: v6.0.8+backpatch.baseline
 fixes:
   - cve: CVE-2024-22257
@@ -32,12 +32,20 @@ fixes:
       - org.springframework.security:spring-security-ldap
       - org.springframework.security:spring-security-oauth2-client
       - org.springframework.security:spring-security-taglibs
-    note: New in this release; ported onto 6.0.8; fixed at 6.0.8.1-backpatch-00003 (backpatch-spring-security@86b147f).
+    note: Carried from 6.0.8.1-backpatch-00003; ported onto 6.0.8; fixed at 6.0.8.1-backpatch-00003 (backpatch-spring-security@86b147f).
+  - cve: CVE-2025-22228
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/46f0dc6dfc8402cd556c598fdf2d31f9d46cdbf3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-22228
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/compare/f728c8b~1...7f76559
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-crypto
+    note: New in this release; ported onto 6.0.8; fixed at 6.0.8.1-backpatch-00004 (backpatch-spring-security@f728c8b..7f76559).
 tests:
-  commit: 86b147fba876c274df6f136d9e3f01569dad1498
+  commit: 7f765594d527e6960aa4c364377a2db8ed4d9c46
   command: ./gradlew --no-daemon :spring-security-core:test :spring-security-web:test :spring-security-crypto:test :spring-security-config:test :spring-security-ldap:test :spring-security-oauth2-client:test :spring-security-taglibs:test --continue (the tag's Gradle 8.4 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-security-core-6.0.8.1-backpatch-00003-tests.zip
-  report_sha256: 8b01f729ab866cdd9a9931763e3063e171be97cd309946d22317fd2b61fc1a3a
+  report: spring-security-crypto-6.0.8.1-backpatch-00004-tests.zip
+  report_sha256: 9e209ed969336fec95c071542acd16ecac9d20c2e4ecea46e19d3123894b026b
   result: pass
-  note: 7291 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
+  note: 7293 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
