@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 5.5.8.1-backpatch-00001
+baseline: v5.5.8+backpatch.baseline
+fixes:
+  - cve: CVE-2022-31690
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/e7fe778abc9afa96950cf0ab20a6a0ffbf9ab85f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-31690
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/4c5cbcb
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-oauth2-client
+    note: New in this release; ported onto 5.5.8; fixed at 5.5.8.1-backpatch-00001 (backpatch-spring-security@4c5cbcb).
+tests:
+  commit: 4c5cbcb58acbd0f06343eefe056c97636e15d88a
+  command: ./gradlew --no-daemon --no-build-cache --no-scan -PexcludeProjects=samples/**,docs/** --continue :test of the 9 members plus saml2-service-provider's opensaml3Test and opensaml4Test (the tag's Gradle 6.9 wrapper on Zulu 11, Central through Moderne's cache, repo.spring.io dropped; the report decides)
+  runtime: OpenJDK 11.0.20 (Zulu), Gradle 6.9 wrapper of the repository
+  report: spring-security-oauth2-client-5.5.8.1-backpatch-00001-tests.zip
+  report_sha256: c9f0682073f2b880a4ada23948e5dc34d11439d87cde329bf18e98e21f5d1782
+  result: pass
+  note: 6446 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
