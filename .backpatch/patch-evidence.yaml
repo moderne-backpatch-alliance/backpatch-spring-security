@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.4.11.1-backpatch-00002
+release: 5.4.11.1-backpatch-00003
 baseline: v5.4.11+backpatch.baseline
 fixes:
   - cve: CVE-2024-22257
@@ -18,12 +18,27 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.security:spring-security-web
-    note: New in this release; ported onto 5.4.11; fixed at 5.4.11.1-backpatch-00002 (backpatch-spring-security@bb66c5c..9301241).
+    note: Carried from 5.4.11.1-backpatch-00002; ported onto 5.4.11; fixed at 5.4.11.1-backpatch-00002 (backpatch-spring-security@bb66c5c..9301241).
+  - cve: CVE-2024-38827
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/0eaffb37e7f10f30fdbba1d3728e66e26837ff89
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38827
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/1ba5bd5
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-cas
+      - org.springframework.security:spring-security-config
+      - org.springframework.security:spring-security-core
+      - org.springframework.security:spring-security-crypto
+      - org.springframework.security:spring-security-ldap
+      - org.springframework.security:spring-security-oauth2-client
+      - org.springframework.security:spring-security-taglibs
+      - org.springframework.security:spring-security-web
+    note: New in this release; ported onto 5.4.11; fixed at 5.4.11.1-backpatch-00003 (backpatch-spring-security@1ba5bd5).
 tests:
-  commit: 9301241afd9ac94488b8ce34550c005ca0417633
+  commit: 1ba5bd5cb91598dfb6c3998f32f915d7097a099e
   command: ./gradlew --no-daemon --no-build-cache --no-scan -PexcludeProjects=samples/**,docs/** --continue :test of spring-security-core, -web, -crypto, -cas, -config, -ldap, -oauth2-client, -taglibs and -saml2-service-provider (the tag's Gradle 6.6.1 wrapper on Zulu 8.0.382, Central through Moderne's cache, repo.spring.io dropped; the report decides)
   runtime: OpenJDK 1.8.0_382 (Zulu), Gradle 6.6.1 wrapper of the repository
-  report: spring-security-web-5.4.11.1-backpatch-00002-tests.zip
-  report_sha256: 9b2d989101db1e0da2a0a9dfe310d4f28b587e507c8663fec7e714639d30bf21
+  report: spring-security-cas-5.4.11.1-backpatch-00003-tests.zip
+  report_sha256: bd73906a03751a71a60620186d6accc9f5f2b910876eaf705eb4ef06af81cf23
   result: pass
-  note: 6123 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
+  note: 6125 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
