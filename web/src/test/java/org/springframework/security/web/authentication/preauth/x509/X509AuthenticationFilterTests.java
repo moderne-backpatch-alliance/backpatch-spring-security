@@ -18,7 +18,7 @@ package org.springframework.security.web.authentication.preauth.x509;
 
 import java.security.cert.X509Certificate;
 
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
 import org.springframework.mock.web.MockHttpServletRequest;
 
