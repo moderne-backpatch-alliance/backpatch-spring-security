@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.8.16.1-backpatch-00008
+release: 5.8.16.1-backpatch-00009
 baseline: v5.8.16+backpatch.baseline
 fixes:
   - cve: CVE-2026-22732
@@ -68,12 +68,20 @@ fixes:
     artifacts:
       - org.springframework.security:spring-security-web
       - org.springframework.security:spring-security-config
-    note: New in this release; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00008 (backpatch-spring-security@cc76cc1).
+    note: Carried from 5.8.16.1-backpatch-00008; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00008 (backpatch-spring-security@cc76cc1).
+  - cve: CVE-2026-59270
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/59003481740e601dabce06869b85cac4264ea541
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59270
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/44eb834
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-ldap
+    note: New in this release; ported onto 5.8.16; fixed at 5.8.16.1-backpatch-00009 (backpatch-spring-security@44eb834).
 tests:
-  commit: cc76cc1d2716294a0346ac984dec8723749547d2
+  commit: 44eb834db8d02f6226e0285ce1dc2eff8d174d07
   command: ./gradlew --no-daemon --offline --no-scan :spring-security-config:test :spring-security-core:test :spring-security-crypto:test :spring-security-web:test :spring-security-saml2-service-provider:test :spring-security-saml2-service-provider:opensaml3Test :spring-security-saml2-service-provider:opensaml4Test :spring-security-ldap:test :spring-security-ldap:integrationTest --continue -Dspring.security.timing-tests=true for the test JVMs (the tag's Gradle 7.5.1 wrapper on Zulu 11, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 11.0.20 (Zulu), javac 8 toolchain, Gradle wrapper of the repository
-  report: spring-security-web-5.8.16.1-backpatch-00008-tests.zip
-  report_sha256: 7464a72cf6de888dcfc899ae2cf00ff647fd0266b1aaa5eff5cd5844042ff423
+  report: spring-security-ldap-5.8.16.1-backpatch-00009-tests.zip
+  report_sha256: 489d78f523204e25b107207ffad663007735f142586e9fe64d5db3bfca462715
   result: pass
-  note: 6577 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
+  note: 6578 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
