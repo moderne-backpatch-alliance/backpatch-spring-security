@@ -57,7 +57,7 @@ public class WebFilterChainProxyTests {
 	}
 
 	@Test
-	void doFilterWhenFirewallThenBadRequest() {
+	public void doFilterWhenFirewallThenBadRequest() {
 		List<WebFilter> filters = Arrays.asList(new Http200WebFilter());
 		ServerWebExchangeMatcher notMatch = (exchange) -> MatchResult.notMatch();
 		MatcherSecurityWebFilterChain chain = new MatcherSecurityWebFilterChain(notMatch, filters);
@@ -67,7 +67,7 @@ public class WebFilterChainProxyTests {
 	}
 
 	@Test
-	void doFilterWhenCustomFirewallThenInvoked() {
+	public void doFilterWhenCustomFirewallThenInvoked() {
 		List<WebFilter> filters = Arrays.asList(new Http200WebFilter());
 		ServerWebExchangeMatcher notMatch = (exchange) -> MatchResult.notMatch();
 		MatcherSecurityWebFilterChain chain = new MatcherSecurityWebFilterChain(notMatch, filters);
@@ -82,7 +82,7 @@ public class WebFilterChainProxyTests {
 	}
 
 	@Test
-	void doFilterWhenCustomExchangeRejectedHandlerThenInvoked() {
+	public void doFilterWhenCustomExchangeRejectedHandlerThenInvoked() {
 		List<WebFilter> filters = Arrays.asList(new Http200WebFilter());
 		ServerWebExchangeMatcher notMatch = (exchange) -> MatchResult.notMatch();
 		MatcherSecurityWebFilterChain chain = new MatcherSecurityWebFilterChain(notMatch, filters);
@@ -99,7 +99,7 @@ public class WebFilterChainProxyTests {
 	}
 
 	@Test
-	void doFilterWhenDelayedServerExchangeRejectedException() {
+	public void doFilterWhenDelayedServerExchangeRejectedException() {
 		List<WebFilter> filters = Arrays.asList(new WebFilter() {
 			@Override
 			public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {

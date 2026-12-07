@@ -20,7 +20,7 @@ import java.net.URI;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -40,7 +40,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
  * @author Rob Winch
  * @since 5.7.13
  */
-class StrictServerWebExchangeFirewallTests {
+public class StrictServerWebExchangeFirewallTests {
 
 	public String[] unnormalizedPaths = { "http://exploit.example/..", "http://exploit.example/./path/",
 			"http://exploit.example/path/path/.", "http://exploit.example/path/path//.",
@@ -54,17 +54,17 @@ class StrictServerWebExchangeFirewallTests {
 	private MockServerHttpRequest.BaseBuilder<?> request = get("/");
 
 	@Test
-	void cookieWhenHasNewLineThenThrowsException() {
+	public void cookieWhenHasNewLineThenThrowsException() {
 		assertThatIllegalArgumentException().isThrownBy(() -> ResponseCookie.from("test", "Something\nhere").build());
 	}
 
 	@Test
-	void cookieWhenHasLineFeedThenThrowsException() {
+	public void cookieWhenHasLineFeedThenThrowsException() {
 		assertThatIllegalArgumentException().isThrownBy(() -> ResponseCookie.from("test", "Something\rhere").build());
 	}
 
 	@Test
-	void responseHeadersWhenValueHasNewLineThenThrowsException() {
+	public void responseHeadersWhenValueHasNewLineThenThrowsException() {
 		this.request = MockServerHttpRequest.get("/");
 		ServerWebExchange exchange = getFirewalledExchange();
 		exchange.getResponse().getHeaders().set("FOO", "new\nline");
@@ -72,7 +72,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void responseHeadersWhenValueHasLineFeedThenThrowsException() {
+	public void responseHeadersWhenValueHasLineFeedThenThrowsException() {
 		this.request = MockServerHttpRequest.get("/");
 		ServerWebExchange exchange = getFirewalledExchange();
 		exchange.getResponse().getHeaders().set("FOO", "line\rfeed");
@@ -80,7 +80,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void responseHeadersWhenNameHasNewLineThenThrowsException() {
+	public void responseHeadersWhenNameHasNewLineThenThrowsException() {
 		this.request = MockServerHttpRequest.get("/");
 		ServerWebExchange exchange = getFirewalledExchange();
 		exchange.getResponse().getHeaders().set("new\nline", "FOO");
@@ -88,7 +88,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void responseHeadersWhenNameHasLineFeedThenThrowsException() {
+	public void responseHeadersWhenNameHasLineFeedThenThrowsException() {
 		this.request = MockServerHttpRequest.get("/");
 		ServerWebExchange exchange = getFirewalledExchange();
 		exchange.getResponse().getHeaders().set("line\rfeed", "FOO");
@@ -96,7 +96,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenInvalidMethodThenThrowsServerExchangeRejectedException() {
+	public void getFirewalledExchangeWhenInvalidMethodThenThrowsServerExchangeRejectedException() {
 		assertThatIllegalArgumentException()
 				.isThrownBy(() -> MockServerHttpRequest.method(HttpMethod.valueOf("INVALID"), "/"));
 	}
@@ -113,26 +113,26 @@ class StrictServerWebExchangeFirewallTests {
 
 	// blocks XST attacks
 	@Test
-	void getFirewalledExchangeWhenTraceMethodThenThrowsServerExchangeRejectedException() {
+	public void getFirewalledExchangeWhenTraceMethodThenThrowsServerExchangeRejectedException() {
 		this.request = MockServerHttpRequest.method(HttpMethod.TRACE, "/");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
 	// blocks XST attack if request is forwarded to a Microsoft IIS web server
-	void getFirewalledExchangeWhenTrackMethodThenThrowsServerExchangeRejectedException() {
+	public void getFirewalledExchangeWhenTrackMethodThenThrowsServerExchangeRejectedException() {
 		this.request = MockServerHttpRequest.method(HttpMethod.TRACE, "/");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
 	// HTTP methods are case sensitive
-	void getFirewalledExchangeWhenLowercaseGetThenThrowsServerExchangeRejectedException() {
+	public void getFirewalledExchangeWhenLowercaseGetThenThrowsServerExchangeRejectedException() {
 		assertThatIllegalArgumentException().isThrownBy(() -> HttpMethod.valueOf("get"));
 	}
 
 	@Test
-	void getFirewalledExchangeWhenAllowedThenNoException() {
+	public void getFirewalledExchangeWhenAllowedThenNoException() {
 		List<String> allowedMethods = Arrays.asList("DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT");
 		for (String allowedMethod : allowedMethods) {
 			this.request = MockServerHttpRequest.method(HttpMethod.valueOf(allowedMethod), "/");
@@ -141,14 +141,14 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenInvalidMethodAndAnyMethodThenNoException() {
+	public void getFirewalledExchangeWhenInvalidMethodAndAnyMethodThenNoException() {
 		this.firewall.setUnsafeAllowAnyHttpMethod(true);
 		assertThatIllegalArgumentException()
 				.isThrownBy(() -> MockServerHttpRequest.method(HttpMethod.valueOf("INVALID"), "/"));
 	}
 
 	@Test
-	void getFirewalledExchangeWhenURINotNormalizedThenThrowsServerExchangeRejectedException() {
+	public void getFirewalledExchangeWhenURINotNormalizedThenThrowsServerExchangeRejectedException() {
 		for (String path : this.unnormalizedPaths) {
 			this.request = get(path);
 			assertThatExceptionOfType(ServerExchangeRejectedException.class)
@@ -157,122 +157,122 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenSemicolonInRequestUriThenThrowsServerExchangeRejectedException() {
+	public void getFirewalledExchangeWhenSemicolonInRequestUriThenThrowsServerExchangeRejectedException() {
 		this.request = get("/path;/");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenEncodedSemicolonInRequestUriThenThrowsServerExchangeRejectedException() {
+	public void getFirewalledExchangeWhenEncodedSemicolonInRequestUriThenThrowsServerExchangeRejectedException() {
 		this.request = get("/path%3B/");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenLowercaseEncodedSemicolonInRequestUriThenThrowsServerExchangeRejectedException() {
+	public void getFirewalledExchangeWhenLowercaseEncodedSemicolonInRequestUriThenThrowsServerExchangeRejectedException() {
 		this.request = MockServerHttpRequest.method(HttpMethod.GET, URI.create("/path%3b/"));
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenSemicolonInRequestUriAndAllowSemicolonThenNoException() {
+	public void getFirewalledExchangeWhenSemicolonInRequestUriAndAllowSemicolonThenNoException() {
 		this.firewall.setAllowSemicolon(true);
 		this.request = get("/path;/");
 		getFirewalledExchange();
 	}
 
 	@Test
-	void getFirewalledExchangeWhenEncodedSemicolonInRequestUriAndAllowSemicolonThenNoException() {
+	public void getFirewalledExchangeWhenEncodedSemicolonInRequestUriAndAllowSemicolonThenNoException() {
 		this.firewall.setAllowSemicolon(true);
 		this.request = get("/path%3B/");
 		getFirewalledExchange();
 	}
 
 	@Test
-	void getFirewalledExchangeWhenLowercaseEncodedSemicolonInRequestUriAndAllowSemicolonThenNoException() {
+	public void getFirewalledExchangeWhenLowercaseEncodedSemicolonInRequestUriAndAllowSemicolonThenNoException() {
 		this.firewall.setAllowSemicolon(true);
 		this.request = get("/path%3b/");
 		getFirewalledExchange();
 	}
 
 	@Test
-	void getFirewalledExchangeWhenLowercaseEncodedPeriodInThenThrowsServerExchangeRejectedException() {
+	public void getFirewalledExchangeWhenLowercaseEncodedPeriodInThenThrowsServerExchangeRejectedException() {
 		this.request = get("/%2e/");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsLowerboundAsciiThenNoException() {
+	public void getFirewalledExchangeWhenContainsLowerboundAsciiThenNoException() {
 		this.request = get("/%20");
 		getFirewalledExchange();
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsUpperboundAsciiThenNoException() {
+	public void getFirewalledExchangeWhenContainsUpperboundAsciiThenNoException() {
 		this.request = get("/~");
 		getFirewalledExchange();
 	}
 
 	@Test
-	void getFirewalledExchangeWhenJapaneseCharacterThenNoException() {
+	public void getFirewalledExchangeWhenJapaneseCharacterThenNoException() {
 		// FIXME: .method(HttpMethod.GET to .get and similar methods
 		this.request = get("/\u3042");
 		getFirewalledExchange();
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsEncodedNullThenException() {
+	public void getFirewalledExchangeWhenContainsEncodedNullThenException() {
 		this.request = get("/something%00/");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsLowercaseEncodedLineFeedThenException() {
+	public void getFirewalledExchangeWhenContainsLowercaseEncodedLineFeedThenException() {
 		this.request = get("/something%0a/");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsUppercaseEncodedLineFeedThenException() {
+	public void getFirewalledExchangeWhenContainsUppercaseEncodedLineFeedThenException() {
 		this.request = get("/something%0A/");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsLowercaseEncodedCarriageReturnThenException() {
+	public void getFirewalledExchangeWhenContainsLowercaseEncodedCarriageReturnThenException() {
 		this.request = get("/something%0d/");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsUppercaseEncodedCarriageReturnThenException() {
+	public void getFirewalledExchangeWhenContainsUppercaseEncodedCarriageReturnThenException() {
 		this.request = get("/something%0D/");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsLowercaseEncodedLineFeedAndAllowedThenNoException() {
+	public void getFirewalledExchangeWhenContainsLowercaseEncodedLineFeedAndAllowedThenNoException() {
 		this.firewall.setAllowUrlEncodedLineFeed(true);
 		this.request = get("/something%0a/");
 		getFirewalledExchange();
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsUppercaseEncodedLineFeedAndAllowedThenNoException() {
+	public void getFirewalledExchangeWhenContainsUppercaseEncodedLineFeedAndAllowedThenNoException() {
 		this.firewall.setAllowUrlEncodedLineFeed(true);
 		this.request = get("/something%0A/");
 		getFirewalledExchange();
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsLowercaseEncodedCarriageReturnAndAllowedThenNoException() {
+	public void getFirewalledExchangeWhenContainsLowercaseEncodedCarriageReturnAndAllowedThenNoException() {
 		this.firewall.setAllowUrlEncodedCarriageReturn(true);
 		this.request = get("/something%0d/");
 		getFirewalledExchange();
 	}
 
 	@Test
-	void getFirewalledExchangeWhenContainsUppercaseEncodedCarriageReturnAndAllowedThenNoException() {
+	public void getFirewalledExchangeWhenContainsUppercaseEncodedCarriageReturnAndAllowedThenNoException() {
 		this.firewall.setAllowUrlEncodedCarriageReturn(true);
 		this.request = get("/something%0D/");
 		getFirewalledExchange();
@@ -284,19 +284,19 @@ class StrictServerWebExchangeFirewallTests {
 	 * will strip the ; content from requestURI before the path is URL decoded.
 	 */
 	@Test
-	void getFirewalledExchangeWhenLowercaseEncodedPathThenException() {
+	public void getFirewalledExchangeWhenLowercaseEncodedPathThenException() {
 		this.request = get("/context-root/a/b;%2f1/c");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenUppercaseEncodedPathThenException() {
+	public void getFirewalledExchangeWhenUppercaseEncodedPathThenException() {
 		this.request = get("/context-root/a/b;%2F1/c");
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeWhenAllowUrlEncodedSlashAndLowercaseEncodedPathThenNoException() {
+	public void getFirewalledExchangeWhenAllowUrlEncodedSlashAndLowercaseEncodedPathThenNoException() {
 		this.firewall.setAllowUrlEncodedSlash(true);
 		this.firewall.setAllowSemicolon(true);
 		this.request = get("/context-root/a/b;%2f1/c");
@@ -304,7 +304,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenAllowUrlEncodedSlashAndUppercaseEncodedPathThenNoException() {
+	public void getFirewalledExchangeWhenAllowUrlEncodedSlashAndUppercaseEncodedPathThenNoException() {
 		this.firewall.setAllowUrlEncodedSlash(true);
 		this.firewall.setAllowSemicolon(true);
 		this.request = get("/context-root/a/b;%2F1/c");
@@ -312,7 +312,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenAllowUrlLowerCaseEncodedDoubleSlashThenNoException() {
+	public void getFirewalledExchangeWhenAllowUrlLowerCaseEncodedDoubleSlashThenNoException() {
 		this.firewall.setAllowUrlEncodedSlash(true);
 		this.firewall.setAllowUrlEncodedDoubleSlash(true);
 		this.request = get("/context-root/a/b%2f%2fc");
@@ -320,7 +320,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenAllowUrlUpperCaseEncodedDoubleSlashThenNoException() {
+	public void getFirewalledExchangeWhenAllowUrlUpperCaseEncodedDoubleSlashThenNoException() {
 		this.firewall.setAllowUrlEncodedSlash(true);
 		this.firewall.setAllowUrlEncodedDoubleSlash(true);
 		this.request = get("/context-root/a/b%2F%2Fc");
@@ -328,7 +328,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenAllowUrlLowerCaseAndUpperCaseEncodedDoubleSlashThenNoException() {
+	public void getFirewalledExchangeWhenAllowUrlLowerCaseAndUpperCaseEncodedDoubleSlashThenNoException() {
 		this.firewall.setAllowUrlEncodedSlash(true);
 		this.firewall.setAllowUrlEncodedDoubleSlash(true);
 		this.request = get("/context-root/a/b%2f%2Fc");
@@ -336,7 +336,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenAllowUrlUpperCaseAndLowerCaseEncodedDoubleSlashThenNoException() {
+	public void getFirewalledExchangeWhenAllowUrlUpperCaseAndLowerCaseEncodedDoubleSlashThenNoException() {
 		this.firewall.setAllowUrlEncodedSlash(true);
 		this.firewall.setAllowUrlEncodedDoubleSlash(true);
 		this.request = get("/context-root/a/b%2F%2fc");
@@ -344,7 +344,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenRemoveFromUpperCaseEncodedUrlBlocklistThenNoException() {
+	public void getFirewalledExchangeWhenRemoveFromUpperCaseEncodedUrlBlocklistThenNoException() {
 		this.firewall.setAllowUrlEncodedSlash(true);
 		this.request = get("/context-root/a/b%2Fc");
 		this.firewall.getEncodedUrlBlocklist().removeAll(Arrays.asList("%2F%2F"));
@@ -352,7 +352,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenRemoveFromDecodedUrlBlocklistThenNoException() {
+	public void getFirewalledExchangeWhenRemoveFromDecodedUrlBlocklistThenNoException() {
 		this.request = get("/a/b%2F%2Fc");
 		this.firewall.getDecodedUrlBlocklist().removeAll(Arrays.asList("//"));
 		this.firewall.getEncodedUrlBlocklist().removeAll(Arrays.asList("%2F%2F"));
@@ -361,21 +361,21 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenTrustedDomainThenNoException() {
+	public void getFirewalledExchangeWhenTrustedDomainThenNoException() {
 		this.request.header("Host", "example.org");
 		this.firewall.setAllowedHostnames((hostname) -> hostname.equals("example.org"));
 		getFirewalledExchange();
 	}
 
 	@Test
-	void getFirewalledExchangeWhenUntrustedDomainThenException() {
+	public void getFirewalledExchangeWhenUntrustedDomainThenException() {
 		this.request = get("https://example.org");
 		this.firewall.setAllowedHostnames((hostname) -> hostname.equals("myexample.org"));
 		assertThatExceptionOfType(ServerExchangeRejectedException.class).isThrownBy(() -> getFirewalledExchange());
 	}
 
 	@Test
-	void getFirewalledExchangeGetHeaderWhenNotAllowedHeaderNameThenException() {
+	public void getFirewalledExchangeGetHeaderWhenNotAllowedHeaderNameThenException() {
 		this.firewall.setAllowedHeaderNames((name) -> !name.equals("bad name"));
 		ServerWebExchange exchange = getFirewalledExchange();
 		HttpHeaders headers = exchange.getRequest().getHeaders();
@@ -383,7 +383,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenHeaderNameNotAllowedWithAugmentedHeaderNamesThenException() {
+	public void getFirewalledExchangeWhenHeaderNameNotAllowedWithAugmentedHeaderNamesThenException() {
 		this.firewall.setAllowedHeaderNames(
 				StrictServerWebExchangeFirewall.ALLOWED_HEADER_NAMES.and((name) -> !name.equals("bad name")));
 		ServerWebExchange exchange = getFirewalledExchange();
@@ -392,7 +392,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetHeaderWhenNotAllowedHeaderValueThenException() {
+	public void getFirewalledExchangeGetHeaderWhenNotAllowedHeaderValueThenException() {
 		this.request.header("good name", "bad value");
 		this.firewall.setAllowedHeaderValues((value) -> !value.equals("bad value"));
 		ServerWebExchange exchange = getFirewalledExchange();
@@ -401,7 +401,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeWhenHeaderValueNotAllowedWithAugmentedHeaderValuesThenException() {
+	public void getFirewalledExchangeWhenHeaderValueNotAllowedWithAugmentedHeaderValuesThenException() {
 		this.request.header("good name", "bad value");
 		this.firewall.setAllowedHeaderValues(
 				StrictServerWebExchangeFirewall.ALLOWED_HEADER_VALUES.and((value) -> !value.equals("bad value")));
@@ -411,7 +411,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetDateHeaderWhenControlCharacterInHeaderNameThenException() {
+	public void getFirewalledExchangeGetDateHeaderWhenControlCharacterInHeaderNameThenException() {
 		this.request.header("Bad\0Name", "some value");
 		ServerWebExchange exchange = getFirewalledExchange();
 		HttpHeaders headers = exchange.getRequest().getHeaders();
@@ -419,7 +419,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetHeaderWhenUndefinedCharacterInHeaderNameThenException() {
+	public void getFirewalledExchangeGetHeaderWhenUndefinedCharacterInHeaderNameThenException() {
 		this.request.header("Bad\uFFFEName", "some value");
 		ServerWebExchange exchange = getFirewalledExchange();
 		HttpHeaders headers = exchange.getRequest().getHeaders();
@@ -427,7 +427,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetHeadersWhenControlCharacterInHeaderNameThenException() {
+	public void getFirewalledExchangeGetHeadersWhenControlCharacterInHeaderNameThenException() {
 		this.request.header("Bad\0Name", "some value");
 		ServerWebExchange exchange = getFirewalledExchange();
 		HttpHeaders headers = exchange.getRequest().getHeaders();
@@ -435,7 +435,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetHeaderNamesWhenControlCharacterInHeaderNameThenException() {
+	public void getFirewalledExchangeGetHeaderNamesWhenControlCharacterInHeaderNameThenException() {
 		this.request.header("Bad\0Name", "some value");
 		ServerWebExchange exchange = getFirewalledExchange();
 		HttpHeaders headers = exchange.getRequest().getHeaders();
@@ -444,7 +444,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetHeaderWhenControlCharacterInHeaderValueThenException() {
+	public void getFirewalledExchangeGetHeaderWhenControlCharacterInHeaderValueThenException() {
 		this.request.header("Something", "bad\0value");
 		ServerWebExchange exchange = getFirewalledExchange();
 		HttpHeaders headers = exchange.getRequest().getHeaders();
@@ -452,7 +452,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetHeaderWhenHorizontalTabInHeaderValueThenNoException() {
+	public void getFirewalledExchangeGetHeaderWhenHorizontalTabInHeaderValueThenNoException() {
 		this.request.header("Something", "tab\tvalue");
 		ServerWebExchange exchange = getFirewalledExchange();
 		HttpHeaders headers = exchange.getRequest().getHeaders();
@@ -460,7 +460,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetHeaderWhenUndefinedCharacterInHeaderValueThenException() {
+	public void getFirewalledExchangeGetHeaderWhenUndefinedCharacterInHeaderValueThenException() {
 		this.request.header("Something", "bad\uFFFEvalue");
 		ServerWebExchange exchange = getFirewalledExchange();
 		HttpHeaders headers = exchange.getRequest().getHeaders();
@@ -469,7 +469,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetHeadersWhenControlCharacterInHeaderValueThenException() {
+	public void getFirewalledExchangeGetHeadersWhenControlCharacterInHeaderValueThenException() {
 		this.request.header("Something", "bad\0value");
 		ServerWebExchange exchange = getFirewalledExchange();
 		HttpHeaders headers = exchange.getRequest().getHeaders();
@@ -477,7 +477,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetParameterWhenControlCharacterInParameterNameThenException() {
+	public void getFirewalledExchangeGetParameterWhenControlCharacterInParameterNameThenException() {
 		this.request.queryParam("Bad\0Name", "some value");
 		ServerWebExchange exchange = getFirewalledExchange();
 		ServerHttpRequest request = exchange.getRequest();
@@ -485,7 +485,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetParameterValuesWhenNotAllowedInParameterValueThenException() {
+	public void getFirewalledExchangeGetParameterValuesWhenNotAllowedInParameterValueThenException() {
 		this.firewall.setAllowedParameterValues((value) -> !value.equals("bad value"));
 		this.request.queryParam("Something", "bad value");
 		ServerWebExchange exchange = getFirewalledExchange();
@@ -494,7 +494,7 @@ class StrictServerWebExchangeFirewallTests {
 	}
 
 	@Test
-	void getFirewalledExchangeGetParameterValuesWhenNotAllowedInParameterNameThenException() {
+	public void getFirewalledExchangeGetParameterValuesWhenNotAllowedInParameterNameThenException() {
 		this.firewall.setAllowedParameterNames((value) -> !value.equals("bad name"));
 		this.request.queryParam("bad name", "good value");
 		ServerWebExchange exchange = getFirewalledExchange();
@@ -504,7 +504,7 @@ class StrictServerWebExchangeFirewallTests {
 
 	// gh-9598
 	@Test
-	void getFirewalledExchangeGetHeaderWhenNameIsNullThenNull() {
+	public void getFirewalledExchangeGetHeaderWhenNameIsNullThenNull() {
 		ServerWebExchange exchange = getFirewalledExchange();
 		assertThat(exchange.getRequest().getHeaders().get(null)).isNull();
 	}
