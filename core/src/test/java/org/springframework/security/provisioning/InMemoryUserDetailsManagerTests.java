@@ -16,6 +16,7 @@
 
 package org.springframework.security.provisioning;
 
+import java.util.Locale;
 import java.util.Properties;
 
 import org.junit.jupiter.api.Test;
@@ -95,6 +96,21 @@ public class InMemoryUserDetailsManagerTests {
 		manager.setSecurityContextHolderStrategy(strategy);
 		manager.changePassword("password", "newpassword");
 		verify(strategy).getContext();
+	}
+
+	@Test
+	public void loadUserByUsernameWhenTurkishDefaultLocaleThenFindsUser() {
+		Locale defaultLocale = Locale.getDefault();
+		try {
+			Locale.setDefault(new Locale("tr"));
+			InMemoryUserDetailsManager manager = new InMemoryUserDetailsManager();
+			manager.createUser(User.withUserDetails(PasswordEncodedUser.user()).username("admin").build());
+			assertThat(manager.userExists("ADMIN")).isTrue();
+			assertThat(manager.loadUserByUsername("ADMIN").getUsername()).isEqualTo("admin");
+		}
+		finally {
+			Locale.setDefault(defaultLocale);
+		}
 	}
 
 }
