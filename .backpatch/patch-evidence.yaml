@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.0.8.1-backpatch-00002
+release: 6.0.8.1-backpatch-00003
 baseline: v6.0.8+backpatch.baseline
 fixes:
   - cve: CVE-2024-22257
@@ -18,12 +18,26 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.security:spring-security-web
-    note: New in this release; ported onto 6.0.8; fixed at 6.0.8.1-backpatch-00002 (backpatch-spring-security@cd302b8).
+    note: Carried from 6.0.8.1-backpatch-00002; ported onto 6.0.8; fixed at 6.0.8.1-backpatch-00002 (backpatch-spring-security@cd302b8).
+  - cve: CVE-2024-38827
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/a8c4d6ceada54d150ab21b6489b5c9d1c657b889
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38827
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/86b147f
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-core
+      - org.springframework.security:spring-security-web
+      - org.springframework.security:spring-security-crypto
+      - org.springframework.security:spring-security-config
+      - org.springframework.security:spring-security-ldap
+      - org.springframework.security:spring-security-oauth2-client
+      - org.springframework.security:spring-security-taglibs
+    note: New in this release; ported onto 6.0.8; fixed at 6.0.8.1-backpatch-00003 (backpatch-spring-security@86b147f).
 tests:
-  commit: cd302b873f9c7518e306c3f3df7816c94f9fdb5d
+  commit: 86b147fba876c274df6f136d9e3f01569dad1498
   command: ./gradlew --no-daemon :spring-security-core:test :spring-security-web:test :spring-security-crypto:test :spring-security-config:test :spring-security-ldap:test :spring-security-oauth2-client:test :spring-security-taglibs:test --continue (the tag's Gradle 8.4 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-security-web-6.0.8.1-backpatch-00002-tests.zip
-  report_sha256: 4ed99425f3a27a6121ecbcf9571bcf430e28c396e9993b6ee870391ff49140c8
+  report: spring-security-core-6.0.8.1-backpatch-00003-tests.zip
+  report_sha256: 8b01f729ab866cdd9a9931763e3063e171be97cd309946d22317fd2b61fc1a3a
   result: pass
-  note: 7289 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
+  note: 7291 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
