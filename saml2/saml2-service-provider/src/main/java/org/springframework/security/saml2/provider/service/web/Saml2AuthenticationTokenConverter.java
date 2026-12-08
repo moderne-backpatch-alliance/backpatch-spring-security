@@ -18,6 +18,7 @@ package org.springframework.security.saml2.provider.service.web;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.zip.Inflater;
 import java.util.zip.InflaterOutputStream;
@@ -89,7 +90,8 @@ public final class Saml2AuthenticationTokenConverter implements AuthenticationCo
 	private String samlInflate(byte[] b) {
 		try {
 			ByteArrayOutputStream out = new ByteArrayOutputStream();
-			InflaterOutputStream inflaterOutputStream = new InflaterOutputStream(out, new Inflater(true));
+			InflaterOutputStream inflaterOutputStream = new InflaterOutputStream(new CappedOutputStream(out),
+					new Inflater(true));
 			inflaterOutputStream.write(b);
 			inflaterOutputStream.finish();
 			return new String(out.toByteArray(), StandardCharsets.UTF_8);
@@ -97,6 +99,29 @@ public final class Saml2AuthenticationTokenConverter implements AuthenticationCo
 		catch (IOException ex) {
 			throw new Saml2Exception("Unable to inflate string", ex);
 		}
+	}
+
+	static class CappedOutputStream extends OutputStream {
+
+		private static final long MAX_SIZE = 1024 * 1024;
+
+		private final OutputStream delegate;
+
+		private int size;
+
+		CappedOutputStream(OutputStream delegate) {
+			this.delegate = delegate;
+		}
+
+		@Override
+		public void write(int b) throws IOException {
+			if (this.size >= MAX_SIZE) {
+				throw new IOException("SAML payload exceeded maximum size of " + MAX_SIZE);
+			}
+			this.delegate.write(b);
+			this.size++;
+		}
+
 	}
 
 }
