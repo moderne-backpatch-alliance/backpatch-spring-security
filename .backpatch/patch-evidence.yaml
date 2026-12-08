@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.3.10.1-backpatch-00006
+release: 6.3.10.1-backpatch-00007
 baseline: v6.3.10+backpatch.baseline
 fixes:
   - cve: CVE-2026-22732
@@ -51,12 +51,21 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.security:spring-security-web
-    note: New in this release; ported onto 6.3.10; fixed at 6.3.10.1-backpatch-00006 (backpatch-spring-security@392f963).
+    note: Carried from 6.3.10.1-backpatch-00006; ported onto 6.3.10; fixed at 6.3.10.1-backpatch-00006 (backpatch-spring-security@392f963).
+  - cve: CVE-2026-47838
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/e3ad551ab337d8a1e17217994b45fed6c68ce69e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47838
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/717f6f4
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-web
+      - org.springframework.security:spring-security-config
+    note: New in this release; ported onto 6.3.10; fixed at 6.3.10.1-backpatch-00007 (backpatch-spring-security@717f6f4).
 tests:
-  commit: 392f963c2b136ffb5905a5ec033e4d4e8d81121c
+  commit: 717f6f4f83f1e028f16ac487062543e71a086a23
   command: ./gradlew --no-daemon :spring-security-saml2-service-provider:test :spring-security-web:test :spring-security-config:test --continue (the tag's Gradle 8.14 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-security-web-6.3.10.1-backpatch-00006-tests.zip
-  report_sha256: e5d04f2758ba2219c958f3e68ccc89a7efcbc71c32345cee9dd9df410cd74910
+  report: spring-security-web-6.3.10.1-backpatch-00007-tests.zip
+  report_sha256: c7a98accc7f1eef808c595b9668b7fcbc9ab3e2d31ae0fbdfa952076fb1a79d9
   result: pass
-  note: 5470 tests at the patch commit, 5 of them skipped by the suite, 0 failed, 0 errors.
+  note: 5483 tests at the patch commit, 5 of them skipped by the suite, 0 failed, 0 errors.
