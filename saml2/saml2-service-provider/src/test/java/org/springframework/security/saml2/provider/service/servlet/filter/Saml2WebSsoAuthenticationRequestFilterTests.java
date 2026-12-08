@@ -28,6 +28,7 @@ import org.springframework.mock.web.MockFilterChain;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.saml2.credentials.TestSaml2X509Credentials;
+import org.springframework.security.saml2.provider.service.authentication.Saml2AuthenticationRequestContext;
 import org.springframework.security.saml2.provider.service.authentication.Saml2AuthenticationRequestFactory;
 import org.springframework.security.saml2.provider.service.authentication.Saml2PostAuthenticationRequest;
 import org.springframework.security.saml2.provider.service.authentication.TestSaml2AuthenticationRequestContexts;
@@ -137,10 +138,28 @@ public class Saml2WebSsoAuthenticationRequestFilterTests {
 		this.request.setParameter("RelayState", relayStateValue);
 		this.filter.doFilterInternal(this.request, this.response, this.filterChain);
 		assertThat(this.response.getHeader("Location")).isNull();
-		assertThat(this.response.getContentAsString())
-				.contains("<form action=\"https://sso-url.example.com/IDP/SSO\" method=\"post\">")
-				.contains("<input type=\"hidden\" name=\"SAMLRequest\"")
-				.contains("value=\"" + relayStateEncoded + "\"");
+		assertThat(this.response.getContentAsString()).contains("action=\"https://sso-url.example.com/IDP/SSO\"")
+				.contains("name=\"SAMLRequest\"").contains("value=\"" + relayStateEncoded + "\"");
+		assertThat(this.response.getHeader("Content-Security-Policy")).matches("script-src 'nonce-.+'");
+	}
+
+	@Test
+	public void doFilterWhenPostAndLocationHasQuoteThenNotWrittenRaw() throws Exception {
+		RelyingPartyRegistration registration = this.rpBuilder
+				.assertingPartyDetails((asserting) -> asserting.singleSignOnServiceBinding(Saml2MessageBinding.POST))
+				.build();
+		Saml2AuthenticationRequestContext context = TestSaml2AuthenticationRequestContexts
+				.authenticationRequestContext().relyingPartyRegistration(registration).build();
+		Saml2PostAuthenticationRequest request = Saml2PostAuthenticationRequest
+				.withAuthenticationRequestContext(context).samlRequest("request")
+				.authenticationRequestUri("https://sso-url.example.com/a\"b").build();
+		given(this.resolver.resolve(any())).willReturn(context);
+		given(this.factory.createPostAuthenticationRequest(any())).willReturn(request);
+		Saml2WebSsoAuthenticationRequestFilter filter = new Saml2WebSsoAuthenticationRequestFilter(this.resolver,
+				this.factory);
+		assertThatIllegalArgumentException()
+				.isThrownBy(() -> filter.doFilterInternal(this.request, this.response, this.filterChain));
+		assertThat(this.response.getContentAsString()).doesNotContain("a\"b");
 	}
 
 	@Test
@@ -156,9 +175,9 @@ public class Saml2WebSsoAuthenticationRequestFilterTests {
 		Saml2WebSsoAuthenticationRequestFilter filter = new Saml2WebSsoAuthenticationRequestFilter(this.repository);
 		filter.setAuthenticationRequestFactory(this.factory);
 		filter.doFilterInternal(this.request, this.response, this.filterChain);
-		assertThat(this.response.getContentAsString()).contains("<form action=\"uri\" method=\"post\">")
-				.contains("<input type=\"hidden\" name=\"SAMLRequest\" value=\"saml\"")
-				.contains("<input type=\"hidden\" name=\"RelayState\" value=\"relay\"");
+		assertThat(this.response.getContentAsString()).contains("action=\"uri\"")
+				.contains("name=\"SAMLRequest\" type=\"hidden\" value=\"saml\"")
+				.contains("name=\"RelayState\" type=\"hidden\" value=\"relay\"");
 		verify(this.factory).createPostAuthenticationRequest(any());
 	}
 
@@ -176,9 +195,9 @@ public class Saml2WebSsoAuthenticationRequestFilterTests {
 		Saml2WebSsoAuthenticationRequestFilter filter = new Saml2WebSsoAuthenticationRequestFilter(this.resolver,
 				this.factory);
 		filter.doFilterInternal(this.request, this.response, this.filterChain);
-		assertThat(this.response.getContentAsString()).contains("<form action=\"uri\" method=\"post\">")
-				.contains("<input type=\"hidden\" name=\"SAMLRequest\" value=\"saml\"")
-				.contains("<input type=\"hidden\" name=\"RelayState\" value=\"relay\"");
+		assertThat(this.response.getContentAsString()).contains("action=\"uri\"")
+				.contains("name=\"SAMLRequest\" type=\"hidden\" value=\"saml\"")
+				.contains("name=\"RelayState\" type=\"hidden\" value=\"relay\"");
 		verify(this.factory).createPostAuthenticationRequest(any());
 	}
 
