@@ -16,7 +16,7 @@
 
 package org.springframework.security.web.authentication.preauth.x509;
 
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
@@ -31,14 +31,14 @@ public class SubjectX500PrincipalExtractorTests {
 	private final SubjectX500PrincipalExtractor extractor = new SubjectX500PrincipalExtractor();
 
 	@Test
-	void extractWhenCnPatternSetThenExtractsPrincipalName() throws Exception {
+	public void extractWhenCnPatternSetThenExtractsPrincipalName() throws Exception {
 		Object principal = this.extractor.extractPrincipal(X509TestUtils.buildTestCertificate());
 
 		assertThat(principal).isEqualTo("Luke Taylor");
 	}
 
 	@Test
-	void extractWhenEmailPatternSetThenExtractsPrincipalName() throws Exception {
+	public void extractWhenEmailPatternSetThenExtractsPrincipalName() throws Exception {
 		this.extractor.setExtractPrincipalNameFromEmail(true);
 
 		Object principal = this.extractor.extractPrincipal(X509TestUtils.buildTestCertificate());
@@ -47,14 +47,14 @@ public class SubjectX500PrincipalExtractorTests {
 	}
 
 	@Test
-	void extractWhenCnAtEndThenExtractsPrincipalName() throws Exception {
+	public void extractWhenCnAtEndThenExtractsPrincipalName() throws Exception {
 		Object principal = this.extractor.extractPrincipal(X509TestUtils.buildTestCertificateWithCnAtEnd());
 
 		assertThat(principal).isEqualTo("Duke");
 	}
 
 	@Test
-	void extractWhenDnEmbeddedInCnThenExtractsPrincipalName() throws Exception {
+	public void extractWhenDnEmbeddedInCnThenExtractsPrincipalName() throws Exception {
 		Object principal = this.extractor.extractPrincipal(X509TestUtils.buildTestCertficateWithEmbeddedDn());
 
 		assertThat(principal).isEqualTo("luke");
@@ -62,14 +62,14 @@ public class SubjectX500PrincipalExtractorTests {
 
 	// gh-19254
 	@Test
-	void extractWhenMultipleCnsThenExtractsMostSpecificCn() throws Exception {
+	public void extractWhenMultipleCnsThenExtractsMostSpecificCn() throws Exception {
 		Object principal = this.extractor.extractPrincipal(X509TestUtils.buildTestCertificateWithMultipleCns());
 
 		assertThat(principal).isEqualTo("alice");
 	}
 
 	@Test
-	void extractWhenEmailDnEmbeddedInCnThenExtractsEmail() throws Exception {
+	public void extractWhenEmailDnEmbeddedInCnThenExtractsEmail() throws Exception {
 		this.extractor.setExtractPrincipalNameFromEmail(true);
 
 		Object principal = this.extractor.extractPrincipal(X509TestUtils.buildTestCertficateWithEmbeddedEmailDn());
@@ -78,12 +78,12 @@ public class SubjectX500PrincipalExtractorTests {
 	}
 
 	@Test
-	void setMessageSourceWhenNullThenThrowsException() {
+	public void setMessageSourceWhenNullThenThrowsException() {
 		assertThatIllegalArgumentException().isThrownBy(() -> this.extractor.setMessageSource(null));
 	}
 
 	@Test
-	void extractWhenCertificateIsNullThenFails() {
+	public void extractWhenCertificateIsNullThenFails() {
 		assertThatIllegalArgumentException().isThrownBy(() -> this.extractor.extractPrincipal(null));
 	}
 
