@@ -59,6 +59,13 @@ public class SubjectDnX509PrincipalExtractorTests {
 	}
 
 	@Test
+	public void patternSpanningSeveralAttributesReturnsExpectedPrincipal() throws Exception {
+		this.extractor.setSubjectDnRegex("CN=(.*?), OU=Open Source Development Lab\\.");
+		Object principal = this.extractor.extractPrincipal(X509TestUtils.buildTestCertificate());
+		assertThat(principal).isEqualTo("Luke Taylor");
+	}
+
+	@Test
 	public void matchOnShoeSizeThrowsBadCredentials() throws Exception {
 		this.extractor.setSubjectDnRegex("shoeSize=(.*?),");
 		assertThatExceptionOfType(BadCredentialsException.class)
@@ -69,6 +76,13 @@ public class SubjectDnX509PrincipalExtractorTests {
 	public void defaultCNPatternReturnsPrincipalAtEndOfDNString() throws Exception {
 		Object principal = this.extractor.extractPrincipal(X509TestUtils.buildTestCertificateWithCnAtEnd());
 		assertThat(principal).isEqualTo("Duke");
+	}
+
+	// gh-19254
+	@Test
+	public void defaultCNPatternReturnsMostSpecificPrincipalWhenMultipleCns() throws Exception {
+		Object principal = this.extractor.extractPrincipal(X509TestUtils.buildTestCertificateWithMultipleCns());
+		assertThat(principal).isEqualTo("alice");
 	}
 
 }
