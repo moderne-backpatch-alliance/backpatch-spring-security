@@ -135,6 +135,21 @@ public final class OpenSamlAuthenticationTokenConverterTests {
 	}
 
 	@Test
+	public void convertWhenGetRequestOversizedDeflatedThenSaml2AuthenticationException() {
+		OpenSamlAuthenticationTokenConverter converter = new OpenSamlAuthenticationTokenConverter(this.registrations);
+		given(this.registrations.findByRegistrationId(any())).willReturn(this.registration);
+		MockHttpServletRequest request = get("/login/saml2/sso/" + this.registration.getRegistrationId());
+		byte[] b = new byte[1024 * 1024 + 1];
+		for (int i = 0; i < b.length; i++) {
+			b[i] = 56;
+		}
+		byte[] deflated = Saml2Utils.samlDeflate(new String(b, StandardCharsets.UTF_8));
+		request.setParameter(Saml2ParameterNames.SAML_RESPONSE, Saml2Utils.samlEncode(deflated));
+		assertThatExceptionOfType(Saml2AuthenticationException.class).isThrownBy(() -> converter.convert(request))
+			.withStackTraceContaining("SAML payload exceeded maximum size");
+	}
+
+	@Test
 	public void convertWhenGetRequestInvalidDeflatedThenSaml2AuthenticationException() {
 		OpenSamlAuthenticationTokenConverter converter = new OpenSamlAuthenticationTokenConverter(this.registrations);
 		given(this.registrations.findByRegistrationId(any())).willReturn(this.registration);
