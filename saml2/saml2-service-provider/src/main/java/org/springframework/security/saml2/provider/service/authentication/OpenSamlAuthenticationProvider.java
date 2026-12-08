@@ -427,8 +427,13 @@ public final class OpenSamlAuthenticationProvider implements AuthenticationProvi
 		String issuer = response.getIssuer().getValue();
 		logger.debug(LogMessage.format("Processing SAML response from %s", issuer));
 		boolean responseSigned = response.isSigned();
-		Saml2ResponseValidatorResult result = validateResponse(token, response);
+		Collection<Saml2Error> responseSignatureErrors = verifyResponseSignature(token, response);
+		if (!responseSignatureErrors.isEmpty()) {
+			reportErrors(response, responseSignatureErrors);
+			return;
+		}
 
+		Collection<Saml2Error> errors = validateResponse(token, response);
 		Decrypter decrypter = this.decrypterConverter.convert(token);
 		List<Assertion> assertions = decryptAssertions(decrypter, response);
 		if (!isSigned(responseSigned, assertions)) {
@@ -436,38 +441,39 @@ public final class OpenSamlAuthenticationProvider implements AuthenticationProvi
 					+ "Please either sign the response or all of the assertions.";
 			throw createAuthenticationException(Saml2ErrorCodes.INVALID_SIGNATURE, description, null);
 		}
-		result = result.concat(validateAssertions(token, response));
+		Collection<Assertion> verifiedAssertions = new ArrayList<>();
+		errors.addAll(validateAssertions(token, response, verifiedAssertions));
 
 		Assertion firstAssertion = CollectionUtils.firstElement(response.getAssertions());
-		NameID nameId = decryptPrincipal(decrypter, firstAssertion);
+		NameID nameId = verifiedAssertions.contains(firstAssertion) ? decryptPrincipal(decrypter, firstAssertion)
+				: null;
 		if (nameId == null || nameId.getValue() == null) {
-			Saml2Error error = new Saml2Error(Saml2ErrorCodes.SUBJECT_NOT_FOUND,
-					"Assertion [" + firstAssertion.getID() + "] is missing a subject");
-			result = result.concat(error);
+			errors.add(new Saml2Error(Saml2ErrorCodes.SUBJECT_NOT_FOUND,
+					"Assertion [" + firstAssertion.getID() + "] is missing a subject"));
 		}
 
-		if (result.hasErrors()) {
-			Collection<Saml2Error> errors = result.getErrors();
-			if (logger.isTraceEnabled()) {
-				logger.debug("Found " + errors.size() + " validation errors in SAML response [" + response.getID()
-						+ "]: " + errors);
-			}
-			else if (logger.isDebugEnabled()) {
-				logger.debug(
-						"Found " + errors.size() + " validation errors in SAML response [" + response.getID() + "]");
-			}
-			Saml2Error first = errors.iterator().next();
-			throw createAuthenticationException(first.getErrorCode(), first.getDescription(), null);
-		}
-		else {
+		reportErrors(response, errors);
+	}
+
+	private void reportErrors(Response response, Collection<Saml2Error> errors) {
+		if (errors.isEmpty()) {
 			if (logger.isDebugEnabled()) {
 				logger.debug("Successfully processed SAML Response [" + response.getID() + "]");
 			}
+			return;
 		}
+		if (logger.isTraceEnabled()) {
+			logger.debug("Found " + errors.size() + " validation errors in SAML response [" + response.getID() + "]: "
+					+ errors);
+		}
+		else if (logger.isDebugEnabled()) {
+			logger.debug("Found " + errors.size() + " validation errors in SAML response [" + response.getID() + "]");
+		}
+		Saml2Error first = errors.iterator().next();
+		throw createAuthenticationException(first.getErrorCode(), first.getDescription(), null);
 	}
 
-	private Saml2ResponseValidatorResult validateResponse(Saml2AuthenticationToken token, Response response) {
-
+	private Collection<Saml2Error> verifyResponseSignature(Saml2AuthenticationToken token, Response response) {
 		Collection<Saml2Error> errors = new ArrayList<>();
 		String issuer = response.getIssuer().getValue();
 		if (response.isSigned()) {
@@ -496,6 +502,12 @@ public final class OpenSamlAuthenticationProvider implements AuthenticationProvi
 						"Invalid signature for SAML Response [" + response.getID() + "]: "));
 			}
 		}
+		return errors;
+	}
+
+	private Collection<Saml2Error> validateResponse(Saml2AuthenticationToken token, Response response) {
+		Collection<Saml2Error> errors = new ArrayList<>();
+		String issuer = response.getIssuer().getValue();
 		String destination = response.getDestination();
 		String location = token.getRelyingPartyRegistration().getAssertionConsumerServiceLocation();
 		if (StringUtils.hasText(destination) && !destination.equals(location)) {
@@ -507,8 +519,7 @@ public final class OpenSamlAuthenticationProvider implements AuthenticationProvi
 			String message = String.format("Invalid issuer [%s] for SAML response [%s]", issuer, response.getID());
 			errors.add(new Saml2Error(Saml2ErrorCodes.INVALID_ISSUER, message));
 		}
-
-		return Saml2ResponseValidatorResult.failure(errors);
+		return errors;
 	}
 
 	private List<Assertion> decryptAssertions(Decrypter decrypter, Response response) {
@@ -526,14 +537,15 @@ public final class OpenSamlAuthenticationProvider implements AuthenticationProvi
 		return response.getAssertions();
 	}
 
-	private Saml2ResponseValidatorResult validateAssertions(Saml2AuthenticationToken token, Response response) {
+	private Collection<Saml2Error> validateAssertions(Saml2AuthenticationToken token, Response response,
+			Collection<Assertion> verifiedAssertions) {
 		List<Assertion> assertions = response.getAssertions();
 		if (assertions.isEmpty()) {
 			throw createAuthenticationException(Saml2ErrorCodes.MALFORMED_RESPONSE_DATA,
 					"No assertions found in response.", null);
 		}
 
-		Saml2ResponseValidatorResult result = Saml2ResponseValidatorResult.success();
+		Collection<Saml2Error> errors = new ArrayList<>();
 		if (logger.isDebugEnabled()) {
 			logger.debug("Validating " + assertions.size() + " assertions");
 		}
@@ -543,11 +555,16 @@ public final class OpenSamlAuthenticationProvider implements AuthenticationProvi
 				logger.trace("Validating assertion " + assertion.getID());
 			}
 			AssertionToken assertionToken = new AssertionToken(assertion, token);
-			result = result.concat(this.assertionSignatureValidator.convert(assertionToken))
-					.concat(this.assertionValidator.convert(assertionToken));
+			Collection<Saml2Error> assertionSignatureErrors = this.assertionSignatureValidator.convert(assertionToken)
+					.getErrors();
+			errors.addAll(assertionSignatureErrors);
+			if (!assertionSignatureErrors.isEmpty()) {
+				continue;
+			}
+			verifiedAssertions.add(assertion);
+			errors.addAll(this.assertionValidator.convert(assertionToken).getErrors());
 		}
-
-		return result;
+		return errors;
 	}
 
 	private void addValidationException(Map<String, Saml2AuthenticationException> exceptions, String code,
