@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.1.9.1-backpatch-00004
+release: 6.1.9.1-backpatch-00005
 baseline: v6.1.9+backpatch.baseline
 fixes:
   - cve: CVE-2024-38821
@@ -41,12 +41,21 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.security:spring-security-web
-    note: New in this release; ported onto 6.1.9; fixed at 6.1.9.1-backpatch-00004 (backpatch-spring-security@dd1c9d9..d911df7).
+    note: Carried from 6.1.9.1-backpatch-00004; ported onto 6.1.9; fixed at 6.1.9.1-backpatch-00004 (backpatch-spring-security@dd1c9d9..d911df7).
+  - cve: CVE-2026-47838
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/e3ad551ab337d8a1e17217994b45fed6c68ce69e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47838
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/2fd4b5c
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-web
+      - org.springframework.security:spring-security-config
+    note: New in this release; ported onto 6.1.9; fixed at 6.1.9.1-backpatch-00005 (backpatch-spring-security@2fd4b5c).
 tests:
-  commit: d911df700fe9e280a86d419defb2d3ebef0fd10d
+  commit: 2fd4b5cb7be02913835aeaeda30ed827bdf269e3
   command: ./gradlew --no-daemon :spring-security-core:test :spring-security-web:test :spring-security-crypto:test :spring-security-config:test :spring-security-ldap:test :spring-security-oauth2-client:test :spring-security-taglibs:test :spring-security-cas:test --continue (the tag's Gradle 8.7 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-security-web-6.1.9.1-backpatch-00004-tests.zip
-  report_sha256: 6ea3a5ab1574121d2d1dc6b1e4fe5fa50743117e4b8a32155692f97cbfc976e6
+  report: spring-security-web-6.1.9.1-backpatch-00005-tests.zip
+  report_sha256: da15650c0f681b1810702bf3ec6371d1d0d3346ada204b9fa69483a85fe82f14
   result: pass
-  note: 7492 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
+  note: 7505 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
