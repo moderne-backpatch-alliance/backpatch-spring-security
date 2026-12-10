@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.1.9.1-backpatch-00002
+release: 6.1.9.1-backpatch-00003
 baseline: v6.1.9+backpatch.baseline
 fixes:
   - cve: CVE-2024-38821
@@ -25,12 +25,20 @@ fixes:
       - org.springframework.security:spring-security-oauth2-client
       - org.springframework.security:spring-security-taglibs
       - org.springframework.security:spring-security-cas
-    note: New in this release; ported onto 6.1.9; fixed at 6.1.9.1-backpatch-00002 (backpatch-spring-security@890b674).
+    note: Carried from 6.1.9.1-backpatch-00002; ported onto 6.1.9; fixed at 6.1.9.1-backpatch-00002 (backpatch-spring-security@890b674).
+  - cve: CVE-2025-22228
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/46f0dc6dfc8402cd556c598fdf2d31f9d46cdbf3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-22228
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/compare/f0fc30f~1...413bb69
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-crypto
+    note: New in this release; ported onto 6.1.9; fixed at 6.1.9.1-backpatch-00003 (backpatch-spring-security@f0fc30f..413bb69).
 tests:
-  commit: 890b674f527fd1de6a37dbb57f6e6e07eb9ecdc2
+  commit: 413bb695b950dc1236d36e867b0993679cd3cdce
   command: ./gradlew --no-daemon :spring-security-core:test :spring-security-web:test :spring-security-crypto:test :spring-security-config:test :spring-security-ldap:test :spring-security-oauth2-client:test :spring-security-taglibs:test :spring-security-cas:test --continue (the tag's Gradle 8.7 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-security-core-6.1.9.1-backpatch-00002-tests.zip
-  report_sha256: ee2c3447a29cc677500659d34d8e161a45efb85ddbebbef552ae55de5ffe4603
+  report: spring-security-crypto-6.1.9.1-backpatch-00003-tests.zip
+  report_sha256: a511e798a5653b9e76615f18f99cf8e79bb996cfb0821437b71c632e780dc5b6
   result: pass
-  note: 7470 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
+  note: 7472 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
