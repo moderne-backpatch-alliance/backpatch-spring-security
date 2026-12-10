@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 6.1.9.1-backpatch-00001
+baseline: v6.1.9+backpatch.baseline
+fixes:
+  - cve: CVE-2024-38821
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/0e257b56ce35402558a260ffa6b368982f9a7934
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38821
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/6c9f074
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-web
+    note: New in this release; ported onto 6.1.9; fixed at 6.1.9.1-backpatch-00001 (backpatch-spring-security@6c9f074).
+tests:
+  commit: 6c9f07418494b41af755fe760583b879eb3ce28d
+  command: ./gradlew --no-daemon :spring-security-core:test :spring-security-web:test :spring-security-crypto:test :spring-security-config:test :spring-security-ldap:test :spring-security-oauth2-client:test :spring-security-taglibs:test :spring-security-cas:test --continue (the tag's Gradle 8.7 wrapper, Central through Moderne's cache; the report decides)
+  runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
+  report: spring-security-web-6.1.9.1-backpatch-00001-tests.zip
+  report_sha256: cc992876545c18da625484f33088d12e85241b13ae589f9be1bf793cb4ca2bf0
+  result: pass
+  note: 7468 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
