@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.1.9.1-backpatch-00001
+release: 6.1.9.1-backpatch-00002
 baseline: v6.1.9+backpatch.baseline
 fixes:
   - cve: CVE-2024-38821
@@ -10,12 +10,27 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.security:spring-security-web
-    note: New in this release; ported onto 6.1.9; fixed at 6.1.9.1-backpatch-00001 (backpatch-spring-security@6c9f074).
+    note: Carried from 6.1.9.1-backpatch-00001; ported onto 6.1.9; fixed at 6.1.9.1-backpatch-00001 (backpatch-spring-security@6c9f074).
+  - cve: CVE-2024-38827
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/a8c4d6ceada54d150ab21b6489b5c9d1c657b889
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38827
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/890b674
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-core
+      - org.springframework.security:spring-security-web
+      - org.springframework.security:spring-security-crypto
+      - org.springframework.security:spring-security-config
+      - org.springframework.security:spring-security-ldap
+      - org.springframework.security:spring-security-oauth2-client
+      - org.springframework.security:spring-security-taglibs
+      - org.springframework.security:spring-security-cas
+    note: New in this release; ported onto 6.1.9; fixed at 6.1.9.1-backpatch-00002 (backpatch-spring-security@890b674).
 tests:
-  commit: 6c9f07418494b41af755fe760583b879eb3ce28d
+  commit: 890b674f527fd1de6a37dbb57f6e6e07eb9ecdc2
   command: ./gradlew --no-daemon :spring-security-core:test :spring-security-web:test :spring-security-crypto:test :spring-security-config:test :spring-security-ldap:test :spring-security-oauth2-client:test :spring-security-taglibs:test :spring-security-cas:test --continue (the tag's Gradle 8.7 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-security-web-6.1.9.1-backpatch-00001-tests.zip
-  report_sha256: cc992876545c18da625484f33088d12e85241b13ae589f9be1bf793cb4ca2bf0
+  report: spring-security-core-6.1.9.1-backpatch-00002-tests.zip
+  report_sha256: ee2c3447a29cc677500659d34d8e161a45efb85ddbebbef552ae55de5ffe4603
   result: pass
-  note: 7468 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
+  note: 7470 tests at the patch commit, 2 of them skipped by the suite, 0 failed, 0 errors.
