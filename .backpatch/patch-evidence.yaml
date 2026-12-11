@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 6.2.8.1-backpatch-00001
+baseline: v6.2.8+backpatch.baseline
+fixes:
+  - cve: CVE-2025-22228
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/46f0dc6dfc8402cd556c598fdf2d31f9d46cdbf3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-22228
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/compare/b63d80f~1...dd15f66
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-crypto
+    note: New in this release; ported onto 6.2.8; fixed at 6.2.8.1-backpatch-00001 (backpatch-spring-security@b63d80f..dd15f66).
+tests:
+  commit: dd15f66e26d908c2794a07d5a8f3d051017de03a
+  command: ./gradlew --no-daemon :spring-security-crypto:test :spring-security-web:test :spring-security-config:test --continue (the tag's Gradle 8.10.2 wrapper, Central through Moderne's cache; the report decides)
+  runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
+  report: spring-security-crypto-6.2.8.1-backpatch-00001-tests.zip
+  report_sha256: 058b52d725172439b062aa997561d79486d6b96d423c97f31a96187077d5347d
+  result: pass
+  note: 5137 tests at the patch commit, 6 of them skipped by the suite, 0 failed, 0 errors.
