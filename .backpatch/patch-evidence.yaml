@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.2.8.1-backpatch-00001
+release: 6.2.8.1-backpatch-00002
 baseline: v6.2.8+backpatch.baseline
 fixes:
   - cve: CVE-2025-22228
@@ -10,12 +10,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.security:spring-security-crypto
-    note: New in this release; ported onto 6.2.8; fixed at 6.2.8.1-backpatch-00001 (backpatch-spring-security@b63d80f..dd15f66).
+    note: Carried from 6.2.8.1-backpatch-00001; ported onto 6.2.8; fixed at 6.2.8.1-backpatch-00001 (backpatch-spring-security@b63d80f..dd15f66).
+  - cve: CVE-2026-22732
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/1dae9aa459436e0bb1a95701ed0d31e12be7788a
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22732
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/compare/666d25a~1...8c2c897
+    basis: backport
+    artifacts:
+      - org.springframework.security:spring-security-web
+    note: New in this release; ported onto 6.2.8; fixed at 6.2.8.1-backpatch-00002 (backpatch-spring-security@666d25a..8c2c897).
 tests:
-  commit: dd15f66e26d908c2794a07d5a8f3d051017de03a
+  commit: 8c2c89755cde48be39b2899c0e4472557b296077
   command: ./gradlew --no-daemon :spring-security-crypto:test :spring-security-web:test :spring-security-config:test --continue (the tag's Gradle 8.10.2 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-security-crypto-6.2.8.1-backpatch-00001-tests.zip
-  report_sha256: 058b52d725172439b062aa997561d79486d6b96d423c97f31a96187077d5347d
+  report: spring-security-web-6.2.8.1-backpatch-00002-tests.zip
+  report_sha256: c19cd2c99f516fb5435db7e285c1fda0df1ab27db3642c199c79435c2f3877d7
   result: pass
-  note: 5137 tests at the patch commit, 6 of them skipped by the suite, 0 failed, 0 errors.
+  note: 5157 tests at the patch commit, 6 of them skipped by the suite, 0 failed, 0 errors.
