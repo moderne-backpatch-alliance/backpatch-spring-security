@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.2.8.1-backpatch-00002
+release: 6.2.8.1-backpatch-00003
 baseline: v6.2.8+backpatch.baseline
 fixes:
   - cve: CVE-2025-22228
@@ -18,12 +18,21 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.security:spring-security-web
-    note: New in this release; ported onto 6.2.8; fixed at 6.2.8.1-backpatch-00002 (backpatch-spring-security@666d25a..8c2c897).
+    note: Carried from 6.2.8.1-backpatch-00002; ported onto 6.2.8; fixed at 6.2.8.1-backpatch-00002 (backpatch-spring-security@666d25a..8c2c897).
+  - cve: CVE-2026-47838
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/e3ad551ab337d8a1e17217994b45fed6c68ce69e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47838
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/eca9c65
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-web
+      - org.springframework.security:spring-security-config
+    note: New in this release; ported onto 6.2.8; fixed at 6.2.8.1-backpatch-00003 (backpatch-spring-security@eca9c65).
 tests:
-  commit: 8c2c89755cde48be39b2899c0e4472557b296077
+  commit: eca9c65aa7e73279d37e1879bd47d3718ae3ec24
   command: ./gradlew --no-daemon :spring-security-crypto:test :spring-security-web:test :spring-security-config:test --continue (the tag's Gradle 8.10.2 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-security-web-6.2.8.1-backpatch-00002-tests.zip
-  report_sha256: c19cd2c99f516fb5435db7e285c1fda0df1ab27db3642c199c79435c2f3877d7
+  report: spring-security-web-6.2.8.1-backpatch-00003-tests.zip
+  report_sha256: fe41767cc2d9d4137fac7bdda6abdbb3bd8a13d981a76ff999bf87e6d4ec2744
   result: pass
-  note: 5157 tests at the patch commit, 6 of them skipped by the suite, 0 failed, 0 errors.
+  note: 5170 tests at the patch commit, 6 of them skipped by the suite, 0 failed, 0 errors.
