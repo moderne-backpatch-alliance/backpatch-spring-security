@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.7.14.1-backpatch-00011
+release: 5.7.14.1-backpatch-00012
 baseline: v5.7.14+backpatch.baseline
 fixes:
   - cve: CVE-2026-22732
@@ -58,7 +58,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.security:spring-security-web
-    note: "Carried from 5.7.14.1-backpatch-00008; ported onto 5.7.14; fixed at 5.7.14.1-backpatch-00008 (backpatch-spring-security@bcf97e3). Servlet applications that log in with X.509 client certificates and configure no principal regex take the principal from the certificate's CN attribute itself (CVE-2026-47838). Where another attribute's value contains CN=, the principal is now the CN rather than that value: an OU of \"CN=duke,\" gave duke for a certificate whose CN is luke, and now gives luke. A CN that contains a comma or a quote is returned whole: Taylor, Luke where 5.7.14 gave \"Taylor."
+    note: "Carried from 5.7.14.1-backpatch-00008; a superseded fix, ported onto 5.7.14 at 5.7.14.1-backpatch-00008 (backpatch-spring-security@bcf97e3). Affects you if users log in by X.509 client certificate with a comma, or a character such as `+` or `#`, in the CN, and you set neither a principal regex nor a principal extractor. Spring Security now takes the user name from the certificate's parsed CN attribute (CVE-2026-47838). If a CN contains a comma, or a character such as `+` or `#`, the user name changes: for the CN `Taylor, Luke` it was `\"Taylor` and is now `Taylor, Luke`. A user stored under the old name is no longer found. Store these users under the full CN. In a servlet application, `subjectPrincipalRegex(\"CN=(.*?)(?:,|$)\")` restores the old names and brings back the exposure the fix closes."
   - cve: CVE-2026-22746
     upstream_fix_url: https://github.com/spring-projects/spring-security/commit/a317a3d8663995daa2bc91593bb88ae2da21ea52
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22746
@@ -75,7 +75,7 @@ fixes:
     artifacts:
       - org.springframework.security:spring-security-web
       - org.springframework.security:spring-security-saml2-service-provider
-    note: "Carried from 5.7.14.1-backpatch-00010; ported onto 5.7.14; fixed at 5.7.14.1-backpatch-00010 (backpatch-spring-security@ac58574). Spring Security now writes the auto-submitting page for the SAML 2.0 POST binding (AuthnRequest, LogoutRequest and LogoutResponse) with `FormPostRedirectStrategy`, which escapes the form action and submits the form from a script allowed by its own `Content-Security-Policy: script-src 'nonce-...'` header (CVE-2026-41003). If a proxy, servlet filter or container adds a second `Content-Security-Policy` header to that response whose `script-src` does not allow that script, the browser blocks it and the user is left on a blank page; tests that match the old `<body onload=\"document.forms[0].submit()\">` markup no longer find it. Exempt the SAML endpoints from the extra header, or use the redirect binding through `singleSignOnServiceBinding(Saml2MessageBinding.REDIRECT)` and `singleLogoutServiceBinding(Saml2MessageBinding.REDIRECT)` where your identity provider supports it, and match tests on the new `<form id=\"redirect-form\" method=\"POST\" ...>`."
+    note: Carried from 5.7.14.1-backpatch-00010; ported onto 5.7.14; fixed at 5.7.14.1-backpatch-00010 (backpatch-spring-security@ac58574). Affects you if you send SAML 2.0 messages with the POST binding, and the identity provider's URL has a query string or a proxy adds a `Content-Security-Policy`. The page that posts a SAML 2.0 message to the identity provider now sends the query parameters of the provider's URL as form fields instead of in the URL, and has its own `Content-Security-Policy` header (CVE-2026-41003). If the provider reads its query string only from the URL, login fails at the provider. If a proxy adds a policy of its own that does not allow the new page's inline script, for example one that lists the old script's hash, the browser blocks it and the user is left on a blank page. Exempt the SAML endpoints from that header. For either problem you can also switch to the redirect binding with `singleSignOnServiceBinding(Saml2MessageBinding.REDIRECT)`, if the provider supports it.
   - cve: CVE-2026-41694
     upstream_fix_url: https://github.com/advisories/GHSA-ww38-37g9-m3q3
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41694
@@ -85,12 +85,21 @@ fixes:
       - org.springframework.security:spring-security-core
       - org.springframework.security:spring-security-web
       - org.springframework.security:spring-security-saml2-service-provider
-    note: New in this release; ported onto 5.7.14; fixed at 5.7.14.1-backpatch-00011 (backpatch-spring-security@5ea6a1b..efab26b).
+    note: Carried from 5.7.14.1-backpatch-00011; ported onto 5.7.14; fixed at 5.7.14.1-backpatch-00011 (backpatch-spring-security@5ea6a1b..efab26b).
+  - cve: CVE-2026-47838
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/e3ad551ab337d8a1e17217994b45fed6c68ce69e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47838
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/10487a8
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-web
+      - org.springframework.security:spring-security-config
+    note: "New in this release; ported onto 5.7.14; fixed at 5.7.14.1-backpatch-00012 (backpatch-spring-security@10487a8). Affects you if users log in by X.509 client certificate with a comma, or a character such as `+` or `#`, in the CN, and you set neither a principal regex nor a principal extractor. Spring Security now takes the user name from the certificate's parsed CN attribute (CVE-2026-47838). If a CN contains a comma, or a character such as `+` or `#`, the user name changes: for the CN `Taylor, Luke` it was `\"Taylor` and is now `Taylor, Luke`. A user stored under the old name is no longer found. Store these users under the full CN. In a servlet application, `subjectPrincipalRegex(\"CN=(.*?)(?:,|$)\")` restores the old names and brings back the exposure the fix closes."
 tests:
-  commit: efab26b453b496704fd77e0c1b0fceeaa17e665f
-  command: gradlew test on core, web and saml2-service-provider, plus saml2-service-provider's opensaml3Test and opensaml4Test with the test source set's classes on their classpath, --continue, with JDK_JAVA_OPTIONS=-Dspring.security.timing-tests=true
-  runtime: openjdk version 11.0.20 2023-07-18 LTS, Gradle wrapper
-  report: spring-security-core-5.7.14.1-backpatch-00011-tests.zip
-  report_sha256: b87b94ce63c82ecdc2da84d634dbadf89e8ac4ea59eb00466fc225e140e69f8e
+  commit: 10487a8df43795237048219085163a79f885df79
+  command: gradlew :spring-security-web:test :spring-security-config:test :spring-security-config:integrationTest --continue
+  runtime: OpenJDK 11.0.20 (Zulu), Gradle 7.5.1 wrapper of the repository
+  report: spring-security-web-5.7.14.1-backpatch-00012-tests.zip
+  report_sha256: e933c795c8c682562668ada05f51e0e57f117ce3bc53c2c6bd5c67874af42a79
   result: pass
-  note: 3473 tests at the patch commit, 3 of them skipped by the suite, 0 failed, 0 errors.
+  note: 4390 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
