@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.4.13.1-backpatch-00004
+release: 6.4.13.1-backpatch-00005
 baseline: v6.4.13+backpatch.baseline
 fixes:
   - cve: CVE-2026-22751
@@ -26,12 +26,21 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.security:spring-security-core
-    note: New in this release; ported onto 6.4.13; fixed at 6.4.13.1-backpatch-00004 (backpatch-spring-security@c2b874a).
+    note: Carried from 6.4.13.1-backpatch-00004; ported onto 6.4.13; fixed at 6.4.13.1-backpatch-00004 (backpatch-spring-security@c2b874a).
+  - cve: CVE-2026-41003
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/356131b1ea6eede0c5306affab654f83a50d6bc9
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41003
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/e8eedaa
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-saml2-service-provider
+      - org.springframework.security:spring-security-web
+    note: New in this release; ported onto 6.4.13; fixed at 6.4.13.1-backpatch-00005 (backpatch-spring-security@e8eedaa).
 tests:
-  commit: c2b874a639a220a4d81d81c0149fff6f8c032615
+  commit: e8eedaac565a1276f9074d17cfe9c6b5a58d896b
   command: ./gradlew --no-daemon :spring-security-core:test :spring-security-web:test :spring-security-config:test :spring-security-saml2-service-provider:test :spring-security-oauth2-jose:test --continue (the tag's Gradle 8.14 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-security-core-6.4.13.1-backpatch-00004-tests.zip
-  report_sha256: 42a5671b29c16030a742a96176e65c58fb20d8f2267e9506eece84021aea3068
+  report: spring-security-saml2-service-provider-6.4.13.1-backpatch-00005-tests.zip
+  report_sha256: 53c09e280eebb8d3d93509dc640192c917cc6b58ba1130a3170a8a5bcd84df42
   result: pass
-  note: 7689 tests at the patch commit, 29 of them skipped by the suite, 0 failed, 0 errors. 1 of 35 of CVE-2026-22746's tests fail without the fix and pass with it (DaoAuthenticationProviderTests#testSec2056()).
+  note: 7695 tests at the patch commit, 29 of them skipped by the suite, 0 failed, 0 errors. 3 of 313 of CVE-2026-41003's tests fail without the fix and pass with it (Saml2WebSsoAuthenticationRequestFilterTests#doFilterWhenPostFormDataIsPresent(), Saml2LogoutRequestFilterTests#doFilterWhenSamlRequestThenPosts(), Saml2RelyingPartyInitiatedLogoutSuccessHandlerTests#onLogoutSuccessWhenPostThenPostsToAssertingParty()).
